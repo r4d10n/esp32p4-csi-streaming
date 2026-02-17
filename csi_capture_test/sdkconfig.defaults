@@ -1,0 +1,18 @@
+CONFIG_IDF_TARGET="esp32p4"
+CONFIG_IDF_EXPERIMENTAL_FEATURES=y
+
+# PSRAM - required for frame buffers
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_SPEED_200M=y
+
+# OV5647 sensor driver
+CONFIG_CAMERA_OV5647=y
+
+# XCLK via ESP32-P4 clock router (required for OV5647)
+CONFIG_CAMERA_XCLK_USE_ESP_CLOCK_ROUTER=y
+
+# Increase task watchdog timeout (camera init can be slow)
+CONFIG_ESP_TASK_WDT_TIMEOUT_S=10
+
+# FreeRTOS tick rate
+CONFIG_FREERTOS_HZ=1000
